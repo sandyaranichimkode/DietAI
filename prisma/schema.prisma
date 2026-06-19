@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum Goal {
+  WEIGHT_LOSS
+  MAINTENANCE
+  MUSCLE_GAIN
+}
+
+enum DietPreference {
+  VEGETARIAN
+  NON_VEGETARIAN
+  VEGAN
+  EGGETARIAN
+}
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique
+  role      Role     @default(USER)
+  profile   Profile?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id             String         @id @default(uuid()) @db.Uuid
+  userId         String         @unique @db.Uuid
+  age            Int
+  weight         Float          
+  height         Float          
+  gender         Gender
+  goal           Goal
+  bmi            Float?
+  calories       Int?
+  dietPreference DietPreference @default(NON_VEGETARIAN)
+  allergies      String[]
+  
+  chest          Float?
+  waist          Float?
+  hip            Float?
+  bodyShape      String?
+
+  // Vitals & Diagnostics
+  systolic       Int?
+  diastolic      Int?
+  heartRate      Int?
+  latestPhotoUrl String?
+
+  // Lifestyle Tracking
+  waterGlasses   Int      @default(0)
+  sleepHours     Float?
+
+  meals          Meal[]
+  progressLogs   ProgressLog[]
+  consumedFoods  ConsumedFood[]
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Meal {
+  id          String   @id @default(uuid()) @db.Uuid
+  profileId   String   @db.Uuid
+  type        String   // "Breakfast", "Lunch", "Snack", "Dinner"
+  name        String
+  calories    Int
+  protein     Int
+  carbs       Int
+  fats        Int
+  imageUrl    String?
+
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}
+
+model ProgressLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  profileId   String   @db.Uuid
+  weight      Float
+  systolic    Int?
+  diastolic   Int?
+  heartRate   Int?
+  bmi         Float?
+  healthFlag  String?  // E.g. "Optimal", "Hypertension", "Tachycardia"
+  
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}
+
+model ConsumedFood {
+  id          String   @id @default(uuid()) @db.Uuid
+  profileId   String   @db.Uuid
+  name        String
+  calories    Int
+  protein     Float
+  carbs       Float
+  fats        Float
+  servingSize String?
+  source      String   // "AI_SCAN", "BARCODE", "MANUAL"
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}

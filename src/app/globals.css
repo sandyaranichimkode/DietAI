@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  /* Premium Teal-Violet Palette */
+  --color-primary: #0d9488;
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+
+  /* Accent Violet for gradients */
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-accent-dark: #7c3aed;
+
+  --color-background: #f1f5f9;
+  --color-foreground: #0f172a;
+}
+
+/* ===== Global Body ===== */
+body {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Dark Mode Overrides ===== */
+.dark body,
+html.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #f1f5f9;
+}
+
+/* ===== Auth Card (Login/Register) ===== */
+.auth-card {
+  @apply w-full max-w-md mx-auto rounded-3xl backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 shadow-2xl shadow-black/5 border border-slate-200/60 dark:border-slate-700/60 p-8;
+}
+
+.auth-input {
+  @apply w-full px-4 py-3.5 mt-1 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500 transition duration-300 text-sm font-medium dark:text-white;
+}
+
+.auth-btn {
+  @apply w-full py-3.5 px-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-2xl font-bold transition duration-300 transform active:scale-[0.97] hover:shadow-xl hover:shadow-primary-500/30 mt-6;
+}
+
+/* ===== Glassmorphic Header ===== */
+.glass-header {
+  @apply sticky top-0 z-50 w-full border-b border-slate-200/30 dark:border-slate-700/30 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl;
+}
+
+/* ===== Custom Scrollbar ===== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #14b8a6, #8b5cf6);
+  border-radius: 999px;
+}
+
+/* ===== Smooth Page Transitions ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* ===== Glow Effects ===== */
+.glow-teal {
+  box-shadow: 0 0 40px rgba(20, 184, 166, 0.15), 0 0 80px rgba(20, 184, 166, 0.05);
+}
+.glow-violet {
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.15), 0 0 80px rgba(139, 92, 246, 0.05);
+}
+
+/* ===== Range Slider Styling (Sleep Tracker) ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #818cf8;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
